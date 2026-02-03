@@ -36,6 +36,7 @@
     <div class="tiny">Tip: You can share a custom link like <b>?name=Hiba</b></div>
   </div>
 
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <script>
   // Get name from URL: ?name=Hiba
   const params = new URLSearchParams(location.search);
@@ -43,17 +44,29 @@
   const name = rawName ? rawName : "";
 
   const q = document.getElementById("q");
-  q.textContent = name ? `${name}, will you be my Valentine?` : "Will you be my Valentine?";
+  q.textContent = name
+    ? `${name}, will you be my Valentine… and my forever?`
+    : "Will you be my Valentine… and my forever?";
 
   const toast = document.getElementById("toast");
   const yes = document.getElementById("yes");
   const no  = document.getElementById("no");
 
   yes.addEventListener("click", () => {
-    toast.textContent = name ? `YAY! ❤️ ${name} said YES!` : "YAY! ❤️ She/He said YES!";
+    // Confetti burst 🎉
+    confetti({
+      particleCount: 180,
+      spread: 90,
+      origin: { y: 0.6 }
+    });
+
+    toast.innerHTML = `
+      ❤️ She said YES ❤️<br>
+      <small>— Yours always, Sarosh</small>
+    `;
   });
 
-  // Make the "No" button run away (playful)
+  // Playful "No" button
   no.addEventListener("mouseenter", moveNo);
   no.addEventListener("click", moveNo);
 
@@ -62,7 +75,6 @@
     const rect = card.getBoundingClientRect();
     const btnRect = no.getBoundingClientRect();
 
-    // random position inside card bounds
     const padding = 16;
     const maxX = rect.width - btnRect.width - padding;
     const maxY = rect.height - btnRect.height - padding;
