@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>One Question ❤️</title>
+  <style>
+    :root { --bg:#fde7ef; --card:#ffffff; --text:#111; --muted:#666; --btn:#ff4d88; }
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);padding:24px;}
+    .card{width:min(520px,100%);background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:26px;text-align:center;position:relative;overflow:hidden;}
+    h1{margin:0 0 10px;font-size:28px;color:var(--text);line-height:1.2;}
+    p{margin:0 0 18px;color:var(--muted);}
+    .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px;}
+    button{border:0;border-radius:999px;padding:12px 18px;font-size:16px;cursor:pointer}
+    #yes{background:var(--btn);color:#fff;min-width:110px;}
+    #no{background:#f1f1f1;color:#222;min-width:110px;position:relative;}
+    .tiny{font-size:12px;margin-top:16px;opacity:.7}
+    .heart{position:absolute;right:-18px;top:-18px;font-size:64px;opacity:.15;transform:rotate(12deg)}
+    .toast{margin-top:14px;font-weight:600;}
+    a{color:inherit}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="heart">💗</div>
+    <h1 id="q">Will you be my Valentine?</h1>
+    <p id="sub">I have a very important question…</p>
+
+    <div class="btns">
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <div class="tiny">Tip: You can share a custom link like <b>?name=Hiba</b></div>
+  </div>
+
+<script>
+  // Get name from URL: ?name=Hiba
+  const params = new URLSearchParams(location.search);
+  const rawName = (params.get("name") || "").trim();
+  const name = rawName ? rawName : "";
+
+  const q = document.getElementById("q");
+  q.textContent = name ? `${name}, will you be my Valentine?` : "Will you be my Valentine?";
+
+  const toast = document.getElementById("toast");
+  const yes = document.getElementById("yes");
+  const no  = document.getElementById("no");
+
+  yes.addEventListener("click", () => {
+    toast.textContent = name ? `YAY! ❤️ ${name} said YES!` : "YAY! ❤️ She/He said YES!";
+  });
+
+  // Make the "No" button run away (playful)
+  no.addEventListener("mouseenter", moveNo);
+  no.addEventListener("click", moveNo);
+
+  function moveNo(){
+    const card = document.querySelector(".card");
+    const rect = card.getBoundingClientRect();
+    const btnRect = no.getBoundingClientRect();
+
+    // random position inside card bounds
+    const padding = 16;
+    const maxX = rect.width - btnRect.width - padding;
+    const maxY = rect.height - btnRect.height - padding;
+
+    const x = Math.max(padding, Math.random() * maxX);
+    const y = Math.max(padding, Math.random() * maxY);
+
+    no.style.position = "absolute";
+    no.style.left = x + "px";
+    no.style.top  = y + "px";
+  }
+</script>
+</body>
+</html>
